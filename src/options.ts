@@ -70,7 +70,7 @@ export const OptionsSchema = z.object({
    * }
    * ```
    */
-  collections: z.record(CollectionConfigSchema).default({}),
+  collections: z.record(z.string(), CollectionConfigSchema).default({}),
   /**
    * The base path to deploy to. Astro will use this path as the root for your pages and assets both in development and in production build.
    * @see {@link https://docs.astro.build/en/reference/configuration-reference/#base}

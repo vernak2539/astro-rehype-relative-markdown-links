@@ -127,11 +127,15 @@ export const generateSlug = (pathSegments: string[]): string => {
     .replace(/\/index$/, "");
 };
 
+const SlugSchema = z.string();
+
 export const resolveSlug = (
   generatedSlug: string,
   frontmatterSlug: unknown,
 ) => {
-  return z.string().default(generatedSlug).parse(frontmatterSlug);
+  return SlugSchema.parse(
+    frontmatterSlug === undefined ? generatedSlug : frontmatterSlug,
+  );
 };
 
 export const applyTrailingSlash = (
